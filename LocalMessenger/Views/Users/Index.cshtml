@@ -1,0 +1,18 @@
+@model List<LocalMessenger.Models.User>
+
+<form method="post" action="/Users/Send">
+    <input name="Name" placeholder="Имя" required />
+    <input name="Surname" placeholder="Фамилия" required />
+    <input name="Birthday" placeholder="День рождения" type="date" required />
+    <button type="submit">Зарегистрироваться</button>
+</form>
+
+<div>
+    @foreach(LocalMessenger.Models.User user  in Model )
+    {
+        <p>Ваше Имя: @user.Name </p>
+        <p>Ваша фамилия: @user.Surname</p>
+        <p>Ваш день рождения: @user.Birthday</p>
+        <p>Ваш User ID: @user.UserID</p>
+    }
+</div>
